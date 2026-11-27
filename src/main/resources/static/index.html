@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HealthAssist AI - early symptom recognition and healthcare guidance for rural South Africa.">
+    <title>HealthAssist AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+    <header class="site-header">
+        <button class="brand brand-button" type="button"
+                onclick="showScreen('homeScreen')" aria-label="HealthAssist AI home">
+            <img src="images/logo.png" alt="HealthAssist AI logo" class="brand-logo">
+            <span class="brand-name">HEALTHASSIST AI</span>
+        </button>
+
+        <button id="menuToggle" class="menu-toggle" type="button"
+                aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="siteNavigation">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="siteNavigation" class="site-navigation" aria-label="Main navigation">
+            <button type="button" class="nav-link" onclick="navigateTo('homeScreen')">Home</button>
+            <button type="button" class="nav-link nav-login logged-out-only" onclick="navigateTo('loginScreen')">Log in</button>
+            <button type="button" class="nav-link nav-register logged-out-only" onclick="navigateTo('registerScreen')">Register</button>
+            <button type="button" class="nav-link nav-logout logged-in-only hidden" id="navLogout" onclick="logout()">Log out</button>
+        </nav>
+    </header>
+
+    <main id="mainContent">
+
+        <!-- HOME PAGE -->
+        <section id="homeScreen" class="screen home-screen">
+            <div class="home-content">
+                <div class="home-text">
+                    <p class="eyebrow">ACCESSIBLE DIGITAL HEALTHCARE</p>
+                    <h1>Your healthcare journey starts here.</h1>
+                    <h2>AI-Powered Early Disease Detection for Rural South Africa</h2>
+                    <p class="intro-copy">
+                        Your healthcare assistant for early symptom recognition and healthcare guidance.
+                        Review possible next steps and explore healthcare facilities.
+                    </p>
+
+                    <div class="home-actions">
+                        <button class="primary-button" type="button" onclick="navigateTo('registerScreen')">Get started</button>
+                        <button class="secondary-button" type="button" onclick="navigateTo('loginScreen')">I already have an account</button>
+                    </div>
+
+                    <p class="trust-note">Designed to make healthcare information easier to access.</p>
+                </div>
+
+                <div class="home-image-container">
+                    <img src="images/Homepage.png"
+                         alt="Healthcare professional using connected healthcare technology"
+                         class="home-image">
+                    <div class="image-caption">
+                        <span class="caption-icon">+</span>
+                        <div>
+                            <strong>Care starts with awareness</strong>
+                            <p>Get preliminary guidance and explore healthcare options.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-feature-strip">
+                <article>
+                    <span class="feature-symbol">♡</span>
+                    <div>
+                        <h3>Symptom guidance</h3>
+                        <p>Record symptoms and review general next steps.</p>
+                    </div>
+                </article>
+                <article>
+                    <span class="feature-symbol">⌖</span>
+                    <div>
+                        <h3>Find healthcare</h3>
+                        <p>Search for clinics using your town or area.</p>
+                    </div>
+                </article>
+                <article>
+                    <span class="feature-symbol">✓</span>
+                    <div>
+                        <h3>Clear information</h3>
+                        <p>Understand the limits of preliminary results.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- LOGIN PAGE -->
+        <section id="loginScreen" class="screen auth-screen hidden">
+            <div class="auth-layout">
+                <aside class="auth-aside">
+                    <p class="eyebrow">WELCOME BACK</p>
+                    <h1>Your health matters.</h1>
+                    <p>Sign in to continue to your HealthAssist AI dashboard.</p>
+                    <div class="aside-decoration">♡</div>
+                </aside>
+
+                <div class="auth-card">
+                    <div class="auth-heading">
+                        <p class="eyebrow">YOUR ACCOUNT</p>
+                        <h2>Welcome back</h2>
+                        <p>Enter your details to sign in.</p>
+                    </div>
+
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email address</label>
+                            <input type="email" id="loginEmail" name="email"
+                                   placeholder="you@example.com"
+                                   autocomplete="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" name="password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password" required>
+                        </div>
+
+                        <div class="login-options">
+                            <label class="remember-option">
+                                <input type="checkbox" id="rememberMe">
+                                <span>Remember me</span>
+                            </label>
+                            <button type="button" class="text-button"
+                                    onclick="openForgotPassword()">
+                                Forgot password?
+                            </button>
+                        </div>
+
+                        <p id="loginMessage" class="form-message hidden"
+                           role="status" aria-live="polite"></p>
+                        <button type="submit" class="primary-button full-width"
+                                id="loginSubmit">Log in</button>
+                    </form>
+
+                    <p class="auth-switch">
+                        New to HealthAssist AI?
+                        <button type="button" class="text-button"
+                                onclick="navigateTo('registerScreen')">Create an account</button>
+                    </p>
+                    <button type="button" class="back-button"
+                            onclick="navigateTo('homeScreen')">← Back to home</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTRATION PAGE -->
+        <section id="registerScreen" class="screen auth-screen hidden">
+            <div class="auth-layout">
+                <aside class="auth-aside">
+                    <p class="eyebrow">GET STARTED</p>
+                    <h1>Welcome to HealthAssist AI.</h1>
+                    <p>Create an account to access symptom guidance and clinic search.</p>
+                    <div class="aside-decoration">+</div>
+                </aside>
+
+                <div class="auth-card">
+                    <div class="auth-heading">
+                        <p class="eyebrow">CREATE YOUR ACCOUNT</p>
+                        <h2>Register</h2>
+                        <p>Fill in your details below.</p>
+                    </div>
+
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="registerFirstName">First name</label>
+                            <input type="text" id="registerFirstName" name="firstName"
+                                   placeholder="Enter your first name" autocomplete="given-name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerLastName">Last name</label>
+                            <input type="text" id="registerLastName" name="lastName"
+                                   placeholder="Enter your last name" autocomplete="family-name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerEmail">Email address</label>
+                            <input type="email" id="registerEmail" name="email"
+                                   placeholder="Enter your email" autocomplete="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPhoneNumber">Phone number</label>
+                            <input type="tel" id="registerPhoneNumber" name="phoneNumber"
+                                   placeholder="Enter your phone number" autocomplete="tel" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" name="password"
+                                   minlength="8" autocomplete="new-password"
+                                   placeholder="At least 8 characters" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword"
+                                   minlength="8" autocomplete="new-password"
+                                   placeholder="Confirm your password" required>
+                        </div>
+
+                        <p id="registerMessage" class="form-message hidden"
+                           role="status" aria-live="polite"></p>
+                        <button type="submit" class="primary-button full-width"
+                                id="registerSubmit">Create account</button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Already registered?
+                        <button type="button" class="text-button"
+                                onclick="navigateTo('loginScreen')">Log in</button>
+                    </p>
+                    <button type="button" class="back-button"
+                            onclick="navigateTo('homeScreen')">← Back to home</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORGOT PASSWORD PAGE -->
+        <section id="forgotPasswordScreen" class="screen auth-screen hidden">
+            <div class="auth-layout">
+                <aside class="auth-aside">
+                    <p class="eyebrow">ACCOUNT RECOVERY</p>
+                    <h1>Let's get you back in.</h1>
+                    <p>Enter your email address and we'll send you a link to reset your password.</p>
+                    <div class="aside-decoration">♡</div>
+                </aside>
+
+                <div class="auth-card">
+                    <div class="auth-heading">
+                        <p class="eyebrow">PASSWORD ASSISTANCE</p>
+                        <h2>Forgot password?</h2>
+                        <p>We'll email you a secure password reset link.</p>
+                    </div>
+
+                    <form id="forgotPasswordForm">
+                        <div class="form-group">
+                            <label for="forgotPasswordEmail">Email address</label>
+                            <input type="email" id="forgotPasswordEmail" name="email"
+                                   placeholder="you@example.com"
+                                   autocomplete="email" required>
+                        </div>
+
+                        <p id="forgotPasswordMessage" class="form-message hidden"
+                           role="status" aria-live="polite"></p>
+
+                        <button type="submit" class="primary-button full-width"
+                                id="forgotPasswordSubmit">Send reset link</button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Remembered your password?
+                        <button type="button" class="text-button"
+                                onclick="navigateTo('loginScreen')">Log in</button>
+                    </p>
+                    <button type="button" class="back-button"
+                            onclick="navigateTo('homeScreen')">← Back to home</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESET PASSWORD PAGE -->
+        <section id="resetPasswordScreen" class="screen auth-screen hidden">
+            <div class="auth-layout">
+                <aside class="auth-aside">
+                    <p class="eyebrow">SECURE ACCOUNT RECOVERY</p>
+                    <h1>Create a new password.</h1>
+                    <p>Choose a strong password to help protect your HealthAssist AI account.</p>
+                    <div class="aside-decoration">+</div>
+                </aside>
+
+                <div class="auth-card">
+                    <div class="auth-heading">
+                        <p class="eyebrow">RESET YOUR PASSWORD</p>
+                        <h2>New password</h2>
+                        <p>Enter and confirm your new password below.</p>
+                    </div>
+
+                    <form id="resetPasswordForm">
+                        <input type="hidden" id="resetToken" name="token">
+
+                        <div class="form-group">
+                            <label for="newPassword">New password</label>
+                            <input type="password" id="newPassword" name="newPassword"
+                                   placeholder="At least 8 characters"
+                                   autocomplete="new-password" minlength="8" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmNewPassword">Confirm new password</label>
+                            <input type="password" id="confirmNewPassword" name="confirmPassword"
+                                   placeholder="Re-enter your new password"
+                                   autocomplete="new-password" minlength="8" required>
+                        </div>
+
+                        <p id="resetPasswordMessage" class="form-message hidden"
+                           role="status" aria-live="polite"></p>
+
+                        <button type="submit" class="primary-button full-width"
+                                id="resetPasswordSubmit">Reset password</button>
+                    </form>
+
+                    <button type="button" class="back-button"
+                            onclick="navigateTo('loginScreen')">← Back to login</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD PAGE -->
+        <section id="dashboardScreen" class="screen app-screen hidden">
+            <div class="dashboard-content">
+                <div class="welcome-section">
+                    <p class="eyebrow">YOUR HEALTHCARE SPACE</p>
+                    <h1 id="welcomeMessage">Welcome</h1>
+                    <p>How can HealthAssist AI assist you today?</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <button type="button" class="feature-card" onclick="openSymptomScreen()">
+                        <span class="feature-card-icon">♡</span>
+                        <span class="feature-card-copy">
+                            <strong>Symptom analysis</strong>
+                            <span>Record symptoms and review preliminary guidance.</span>
+                        </span>
+                        <span class="feature-arrow">→</span>
+                    </button>
+
+                    <button type="button" class="feature-card" onclick="navigateTo('clinicScreen')">
+                        <span class="feature-card-icon">⌖</span>
+                        <span class="feature-card-copy">
+                            <strong>Find a clinic</strong>
+                            <span>Search for healthcare facilities by location.</span>
+                        </span>
+                        <span class="feature-arrow">→</span>
+                    </button>
+
+
+                    <button type="button" class="feature-card" onclick="openAssessmentHistory()">
+                        <span class="feature-card-icon">▤</span>
+                        <span class="feature-card-copy">
+        <strong>My Assessment History</strong>
+        <span>View your previously saved symptom assessments.</span>
+    </span>
+                        <span class="feature-arrow">→</span>
+                    </button>
+                </div>
+
+                <div class="health-notice">
+                    <strong>Important health notice</strong>
+                    <p>
+                        HealthAssist AI provides preliminary healthcare guidance. It does not diagnose
+                        conditions or replace advice from a qualified healthcare professional.
+                        If you have severe or worsening symptoms, seek urgent medical care.
+                    </p>
+                </div>
+
+                <button type="button" class="secondary-button" onclick="logout()">Log out</button>
+            </div>
+        </section>
+
+
+        <!-- ASSESSMENT HISTORY PAGE -->
+        <section id="assessmentHistoryScreen" class="screen app-screen hidden">
+            <div class="page-shell">
+
+                <header class="page-heading">
+                    <button type="button" class="icon-button"
+                            onclick="navigateTo('dashboardScreen')"
+                            aria-label="Back to dashboard">←</button>
+
+                    <div>
+                        <p class="eyebrow">YOUR HEALTH RECORDS</p>
+                        <h1>My Assessment History</h1>
+                    </div>
+                </header>
+
+                <div class="info-card">
+                    <h2>Previous assessments</h2>
+                    <p>
+                        Review your previously saved symptom assessments.
+                        These records provide a history of the assessments
+                        you have submitted through HealthAssist AI.
+                    </p>
+                </div>
+
+                <p id="historyMessage" class="form-message hidden"
+                   role="status" aria-live="polite"></p>
+
+                <div id="assessmentHistoryList" class="assessment-history-list">
+                    <div class="empty-state">
+                        Your assessment history will appear here.
+                    </div>
+                </div>
+
+                <div class="button-stack">
+                    <button type="button" class="primary-button"
+                            onclick="openSymptomScreen()">
+                        Start a new assessment
+                    </button>
+
+                    <button type="button" class="secondary-button"
+                            onclick="navigateTo('dashboardScreen')">
+                        Back to dashboard
+                    </button>
+                </div>
+
+                <p class="disclaimer">
+                    HealthAssist AI provides preliminary guidance only.
+                    Previous assessment results are not medical diagnoses.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- SYMPTOM ANALYSIS PAGE -->
+        <section id="symptomScreen" class="screen app-screen hidden">
+            <div class="page-shell">
+                <header class="page-heading">
+                    <button type="button" class="icon-button"
+                            onclick="navigateTo('dashboardScreen')"
+                            aria-label="Back to dashboard">←</button>
+                    <div>
+                        <p class="eyebrow">HEALTHCARE ASSISTANT</p>
+                        <h1>Symptom analysis</h1>
+                    </div>
+                </header>
+
+                <div class="info-card">
+                    <h2>How are you feeling?</h2>
+                    <p>Select the symptoms you are currently experiencing. This assessment provides preliminary guidance only and is not a diagnosis.</p>
+                </div>
+
+                <form id="symptomForm" class="content-card">
+                    <fieldset class="symptom-fieldset">
+                        <legend>Select all that apply</legend>
+                        <div class="symptom-grid">
+                            <label class="symptom-option"><input type="checkbox" name="symptoms" value="fever"><span>Fever</span></label>
+                            <label class="symptom-option"><input type="checkbox" name="symptoms" value="headache"><span>Headache</span></label>
+                            <label class="symptom-option"><input type="checkbox" name="symptoms" value="cough"><span>Cough</span></label>
+                            <label class="symptom-option"><input type="checkbox" name="symptoms" value="fatigue"><span>Fatigue</span></label>
+                            <label class="symptom-option"><input type="checkbox" name="symptoms" value="chills"><span>Chills</span></label>
+                            <label class="symptom-option"><input type="checkbox" name="symptoms" value="difficulty breathing"><span>Difficulty breathing</span></label>
+                            <label class="symptom-option"><input type="checkbox" name="symptoms" value="body pain"><span>Body pain</span></label>
+                            <label class="symptom-option"><input type="checkbox" name="symptoms" value="nausea"><span>Nausea</span></label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-group">
+                        <label for="symptomAge">Age (optional)</label>
+                        <input type="number" id="symptomAge" name="age" min="0" max="120">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="symptomGender">Gender (optional)</label>
+                        <select id="symptomGender" name="gender">
+                            <option value="">Prefer not to say</option>
+                            <option value="female">Female</option>
+                            <option value="male">Male</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="symptomDuration">How long have you had these symptoms? (optional)</label>
+                        <input type="text" id="symptomDuration" name="duration"
+                               placeholder="e.g. 2 days">
+                    </div>
+
+                    <p id="symptomMessage" class="form-message hidden"
+                       role="status" aria-live="polite"></p>
+                    <button type="submit" class="primary-button"
+                            id="analyseSubmit">Review symptoms</button>
+                </form>
+
+                <p class="disclaimer">
+                    Severe difficulty breathing, chest pain, loss of consciousness, or another emergency
+                    requires immediate medical help. Do not rely on this app for emergencies.
+                </p>
+            </div>
+        </section>
+
+        <!-- ASSESSMENT RESULT PAGE -->
+        <section id="resultScreen" class="screen app-screen hidden">
+            <div class="page-shell">
+                <header class="page-heading">
+                    <button type="button" class="icon-button"
+                            onclick="navigateTo('symptomScreen')"
+                            aria-label="Back to symptom analysis">←</button>
+                    <div>
+                        <p class="eyebrow">HEALTHCARE ASSISTANT</p>
+                        <h1>Assessment result</h1>
+                    </div>
+                </header>
+
+                <div id="symptomResult" class="result-card">
+                    <div class="result-icon">✓</div>
+                    <p class="eyebrow">PRELIMINARY GUIDANCE</p>
+                    <h2>Possible condition or symptom pattern</h2>
+                    <p id="resultDisease" class="result-value">No result yet</p>
+                </div>
+
+                <div id="resultDetails" class="recommendation-card">
+                    <h2>Recommended next step</h2>
+                    <p id="resultRecommendation">Complete a symptom assessment to view preliminary guidance.</p>
+                </div>
+
+                <p id="medicalDisclaimer" class="health-notice">
+                    This is not a medical diagnosis. Only a qualified healthcare professional can assess your condition.
+                </p>
+
+                <div class="button-stack">
+                    <button type="button" class="primary-button"
+                            onclick="clearSymptomResult(); navigateTo('symptomScreen')">Start a new assessment</button>
+                    <button type="button" class="secondary-button"
+                            onclick="navigateTo('dashboardScreen')">Back to dashboard</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLINIC SEARCH PAGE -->
+        <section id="clinicScreen" class="screen app-screen hidden">
+            <div class="page-shell">
+                <header class="page-heading">
+                    <button type="button" class="icon-button"
+                            onclick="navigateTo('dashboardScreen')"
+                            aria-label="Back to dashboard">←</button>
+                    <div>
+                        <p class="eyebrow">HEALTHCARE SERVICES</p>
+                        <h1>Find a clinic</h1>
+                    </div>
+                </header>
+
+                <div class="content-card clinic-search">
+                    <h2>Search by location</h2>
+                    <p>Enter a town, suburb, or area to search for available clinic information.</p>
+
+                    <form id="clinicSearchForm">
+                        <label for="clinicLocation">Your location</label>
+                        <div class="search-row">
+                            <input type="text" id="clinicLocation" name="location"
+                                   placeholder="e.g. Engcobo" required>
+                            <button type="submit" class="primary-button"
+                                    id="clinicSearchButton">Search</button>
+                        </div>
+                    </form>
+                </div>
+
+                <p id="clinicMessage" class="form-message hidden"
+                   role="status" aria-live="polite"></p>
+
+                <div id="clinicResults" class="clinic-results" aria-live="polite">
+                    <p class="empty-state">Enter a location to search for clinics.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© <span id="currentYear"></span> HealthAssist AI</p>
+        <p>Preliminary guidance only · Not a substitute for professional medical care</p>
+    </footer>
+</div>
+
+<script>
+    const yearElement = document.getElementById("currentYear");
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>
+
