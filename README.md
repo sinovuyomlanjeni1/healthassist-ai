@@ -122,11 +122,12 @@ Screenshots will be added to demonstrate the main application features.
 
 | Feature                     | Screenshot                           |
 | --------------------------- | ------------------------------------ |
-| User Registration and Login | `screenshots/registration-login.png` |
-| Symptom Assessment          | `screenshots/symptom-assessment.png` |
-| Assessment Results          | `screenshots/assessment-results.png` |
-| Clinic Search               | `screenshots/clinic-search.png`      |
-| Assessment History          | `screenshots/assessment-history.png` |
+| User Registration           | `screenshots/Registration.png`       |
+| User Login                  | `screenshots/login.png`              |
+| Symptom Assessment          | `screenshots/SymptomAnalysis.png`    |
+| Assessment Results          | `screenshots/AssessmentResults.png`  |
+| Clinic Search               | `screenshots/Clinics.png`             |
+| Assessment History          | `screenshots/AssessmentHistory.png`  |
 
 *Screenshots will be added as the repository documentation is completed.*
 
