@@ -126,7 +126,7 @@ Screenshots will be added to demonstrate the main application features.
 | User Login                  | `screenshots/login.png`              |
 | Symptom Assessment          | `screenshots/SymptomAnalysis.png`    |
 | Assessment Results          | `screenshots/AssessmentResults.png`  |
-| Clinic Search               | `screenshots/clinic.png`             |
+| Clinic Search               | `screenshots/Clinics.png`             |
 | Assessment History          | `screenshots/AssessmentHistory.png`  |
 
 *Screenshots will be added as the repository documentation is completed.*
